@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Réussite et Avenir — Espace parents</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#ffffff;--grid:#d6e0f5;--ink:#0b3d91;--text:#1e2433;--red:#d52b3b;--hl:#c7dbff;--card:#f6f9ff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root{--paper:#0d1530;--grid:#1c2850;--ink:#a9c4ff;--text:#e6e9f5;--red:#ff6b78;--hl:#27458f;--card:#142049;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--text);font:400 1.0625rem/1.6 "Source Serif 4",Georgia,serif;
+background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:32px 32px}
+main{max-width:44rem;margin:0 auto;padding:1rem 1.25rem 3rem 2.25rem;border-left:2px solid var(--red);background:var(--paper);min-height:100vh}
+h1,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;color:var(--ink);line-height:1.15;margin:0}
+h1{font-size:clamp(1.9rem,7vw,2.8rem);font-weight:800;letter-spacing:-.02em;margin:1.5rem 0 .5rem}
+h3{font-size:1.15rem;font-weight:800}
+mark{background:linear-gradient(transparent 55%,var(--hl) 55%);color:inherit}
+.brand{font:800 1.1rem "Bricolage Grotesque",sans-serif;color:var(--ink);display:flex;justify-content:space-between;align-items:center;gap:.75rem}
+.flag{display:flex;height:6px;margin-top:.6rem;border:1px solid var(--ink)}
+.flag i{flex:1}.flag i:nth-child(1){background:#0b3d91}.flag i:nth-child(2){background:#fff}.flag i:nth-child(3){background:#d52b3b}
+.card{background:var(--card);border:2px solid var(--ink);border-radius:.5rem;padding:1.25rem;margin-top:1.25rem}
+.tabs{display:flex;gap:.5rem}
+.tab{flex:1;font:500 1rem "Bricolage Grotesque",sans-serif;background:transparent;color:var(--ink);border:1.5px solid var(--ink);border-radius:.4rem;padding:.55rem;cursor:pointer}
+.tab[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+label{display:block;font:500 .95rem "Bricolage Grotesque",sans-serif;color:var(--ink);margin:.9rem 0 .25rem}
+input,select{width:100%;font:inherit;color:var(--text);background:var(--paper);border:1.5px solid var(--ink);border-radius:.4rem;padding:.6rem .75rem}
+.btn{font:500 1rem "Bricolage Grotesque",sans-serif;background:var(--ink);color:var(--paper);border:0;border-radius:.4rem;padding:.7rem 1.2rem;cursor:pointer;margin-top:1.1rem}
+.link{background:none;color:var(--ink);text-decoration:underline;padding:0;margin:.8rem 0 0;font:500 .95rem "Source Serif 4",serif}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.note{font-size:.9rem;opacity:.85;margin:.9rem 0 0}
+.msg{min-height:1.4rem;margin:.6rem 0 0;font-weight:600;color:var(--red)}
+.msg.ok{color:var(--ink)}
+.ws{background:var(--card);border:2px solid var(--ink);border-radius:.4rem;padding:1rem 1.15rem;margin:1rem 0}
+.ws p{margin:.4rem 0 0}
+.tag{display:inline-block;font:500 .85rem "Bricolage Grotesque",sans-serif;color:var(--ink);background:var(--hl);border-radius:.25rem;padding:0 .45rem;margin-right:.5rem}
+.price{font:800 1.1rem "Bricolage Grotesque",sans-serif;color:var(--ink);border-top:1.5px solid var(--grid);padding-top:.6rem;margin-top:.8rem!important}
+footer{border-top:2px solid var(--ink);margin-top:2.5rem;padding-top:1rem;font-size:.95rem}
+footer a{color:var(--ink);font-weight:600}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<div class="brand">Réussite et Avenir <button class="btn link" id="out" hidden type="button">Se déconnecter</button></div>
+<div class="flag" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<section id="login">
+<h1>Espace <mark>parents</mark></h1>
+<p>Créez votre compte ou connectez-vous pour voir l’atelier proposé à votre enfant.</p>
+<div class="card">
+<div class="tabs">
+<button class="tab" id="tin" type="button" aria-pressed="true">Se connecter</button>
+<button class="tab" id="tup" type="button" aria-pressed="false">Créer un compte</button>
+</div>
+<form id="f" novalidate>
+<label for="mail">Adresse e-mail</label>
+<input id="mail" type="email" autocomplete="email" placeholder="parent@exemple.fr">
+<label for="pw">Mot de passe (6 caractères minimum)</label>
+<input id="pw" type="password" autocomplete="current-password">
+<div id="pw2box" hidden>
+<label for="pw2">Confirmez le mot de passe</label>
+<input id="pw2" type="password" autocomplete="new-password">
+</div>
+<p class="msg" id="msg" role="alert"></p>
+<button class="btn" id="go" type="submit">Se connecter</button>
+<br><button class="btn link" id="reset" type="button">Mot de passe oublié ?</button>
+</form>
+</div>
+</section>
+
+<section id="app" hidden>
+<h1>Bonjour <mark id="who"></mark></h1>
+<label for="sys">Système scolaire</label>
+<select id="sys"></select>
+<label for="lvl">Classe de votre enfant</label>
+<select id="lvl"></select>
+<p class="note" id="rule"></p>
+<div id="list"></div>
+</section>
+<footer>Votre contact : Kaaris Fofana · <a href="mailto:kaarisfofana235@gmail.com">kaarisfofana235@gmail.com</a> · <a href="tel:0544270865">05 44 27 08 65</a> · <a href="https://wa.me/2250544270865">WhatsApp</a></footer>
+</main>
+
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)};
+function L(a,t){return a.map(function(n){return {n:n,t:t}})}
+var SYS={
+fr:{label:"Système français",lv:L(["CP","CE1","CE2","CM1","CM2"],"p").concat(L(["6e","5e","4e"],"c"),L(["3e","2nde","1ère","Terminale"],"s"))},
+ca:{label:"Système canadien (Québec)",lv:L(["1re année","2e année","3e année","4e année","5e année","6e année"],"p").concat(L(["Secondaire 1","Secondaire 2","Secondaire 3"],"c"),L(["Secondaire 4","Secondaire 5"],"s"))},
+ci:{label:"Système ivoirien",lv:L(["CP1","CP2","CE1","CE2","CM1","CM2"],"p").concat(L(["6e","5e","4e"],"c"),L(["3e","2nde C","1ère C","1ère D","Terminale C","Terminale D"],"s"))}
+};
+var SUB={
+p:{"Français":"Lecture et écriture","Mathématiques":"Calcul et problèmes","Découverte du monde":"Sciences et vivant"},
+c:{"Français":"Grammaire et expression écrite","Mathématiques":"Calcul, géométrie et problèmes","Anglais":"Vocabulaire et oral","Histoire-géographie":"Repères et cartes","SVT":"Vivant et environnement"},
+s:{"Mathématiques":"Algèbre, analyse et géométrie","Informatique":"Algorithmique et programmation","Physique":"Mécanique, électricité et ondes"}
+};
+var PRICE={fr:{p:70000,c:100000,s:150000},ca:{p:80000},ci:{p:40000,c:60000,s:120000}};
+var RULE={p:"Pour cette classe, l’atelier réunit toutes les matières.",c:"Pour cette classe, l’atelier réunit toutes les matières.",s:"Pour cette classe, l’atelier réunit les mathématiques, l’informatique et la physique."};
+function fill(sel,items){sel.textContent="";items.forEach(function(v){var o=document.createElement("option");o.value=v[0];o.textContent=v[1];sel.appendChild(o)})}
+function levels(){var s=SYS[$("sys").value];fill($("lvl"),s.lv.map(function(x,i){return [i,x.n]}));render()}
+function render(){
+var s=SYS[$("sys").value],x=s.lv[+$("lvl").value],box=$("list");
+box.textContent="";$("rule").textContent=RULE[x.t];
+var w=document.createElement("div");w.className="ws";
+var h=document.createElement("h3");h.textContent="Atelier de 2 heures · "+x.n;w.appendChild(h);
+var d=SUB[x.t];
+Object.keys(d).forEach(function(k){
+var p=document.createElement("p"),t=document.createElement("span");
+t.className="tag";t.textContent=k;p.appendChild(t);p.appendChild(document.createTextNode(d[k]));w.appendChild(p);
+});
+var pr=document.createElement("p"),v=(PRICE[$("sys").value]||{})[x.t];
+pr.className="price";pr.textContent=v?"Tarif : "+v.toLocaleString("fr-FR")+" FCFA par mois":"Tarif : nous contacter";w.appendChild(pr);
+box.appendChild(w);
+}
+fill($("sys"),Object.keys(SYS).map(function(k){return [k,SYS[k].label]}));
+$("sys").onchange=levels;$("lvl").onchange=render;
+window.RA={
+show:function(m){$("who").textContent=m.split("@")[0];$("login").hidden=true;$("app").hidden=false;$("out").hidden=false;levels()},
+hide:function(){$("app").hidden=true;$("out").hidden=true;$("login").hidden=false;$("pw").value="";$("pw2").value=""}
+};
+})();
+</script>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,onAuthStateChanged,sendPasswordResetEmail} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+/* ÉTAPE À FAIRE : remplacez les 4 valeurs COLLEZ_ICI par celles de votre projet Firebase. */
+const firebaseConfig={
+  apiKey:"AIzaSyC5yzkUA_oV6_KzbZYFcqVW51tWOLyB8WI",
+  authDomain:"avenir-et-reussite.firebaseapp.com",
+  projectId:"avenir-et-reussite",
+  appId:"1:78327191397:web:f7b40bffbffef54aa2b38c"
+};
+
+const $=id=>document.getElementById(id);
+const ready=!firebaseConfig.apiKey.startsWith("COLLEZ");
+let mode="in",auth=null;
+const ERR={
+"auth/email-already-in-use":"Un compte existe déjà avec cette adresse. Utilisez « Se connecter ».",
+"auth/invalid-credential":"Adresse e-mail ou mot de passe incorrect.",
+"auth/wrong-password":"Adresse e-mail ou mot de passe incorrect.",
+"auth/user-not-found":"Adresse e-mail ou mot de passe incorrect.",
+"auth/invalid-email":"Cette adresse e-mail n’est pas valide.",
+"auth/weak-password":"Le mot de passe doit contenir au moins 6 caractères.",
+"auth/too-many-requests":"Trop d’essais. Patientez quelques minutes puis réessayez.",
+"auth/network-request-failed":"Problème de connexion internet. Réessayez."
+};
+function say(t,ok){const m=$("msg");m.textContent=t;m.className="msg"+(ok?" ok":"")}
+function setMode(m){
+mode=m;$("pw2box").hidden=m!=="up";
+$("tin").setAttribute("aria-pressed",m==="in");$("tup").setAttribute("aria-pressed",m==="up");
+$("go").textContent=m==="in"?"Se connecter":"Créer mon compte";
+$("pw").autocomplete=m==="in"?"current-password":"new-password";
+$("reset").hidden=m!=="in";say("");
+}
+$("tin").onclick=()=>setMode("in");$("tup").onclick=()=>setMode("up");
+
+if(ready){
+  auth=getAuth(initializeApp(firebaseConfig));
+  onAuthStateChanged(auth,u=>{u?window.RA.show(u.email):window.RA.hide()});
+}else{
+  say("Le site n’est pas encore relié à Firebase. Collez votre configuration dans le fichier.");
+}
+
+$("f").addEventListener("submit",async e=>{
+e.preventDefault();
+if(!auth){say("Le site n’est pas encore relié à Firebase.");return}
+const mail=$("mail").value.trim(),pw=$("pw").value;
+if(!mail||!pw){say("Saisissez votre e-mail et votre mot de passe.");return}
+if(mode==="up"&&pw!==$("pw2").value){say("Les deux mots de passe ne sont pas identiques.");return}
+$("go").disabled=true;say("");
+try{
+  if(mode==="up")await createUserWithEmailAndPassword(auth,mail,pw);
+  else await signInWithEmailAndPassword(auth,mail,pw);
+}catch(err){say(ERR[err.code]||"Une erreur est survenue. Réessayez.")}
+$("go").disabled=false;
+});
+
+$("reset").onclick=async()=>{
+const mail=$("mail").value.trim();
+if(!auth){say("Le site n’est pas encore relié à Firebase.");return}
+if(!mail){say("Saisissez d’abord votre adresse e-mail.");return}
+try{await sendPasswordResetEmail(auth,mail);say("Si un compte existe pour cette adresse, un e-mail de réinitialisation vient d’être envoyé.",true)}
+catch(err){say(ERR[err.code]||"Une erreur est survenue. Réessayez.")}
+};
+
+$("out").onclick=()=>{if(auth)signOut(auth)};
+</script>
+</body>
+</html>
